@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/sharect@2.0.0/dist/sharect.js"></script>
+</head>
+<body>
+      <div class="container">
+        <div class="text-box">
+            <h1>What is Nasa</h1>
+            <p>nasa(national aeronautics and space administration) is an independent agency of
+                the u.s federal government responsible for the nation's civilian space program and for aeronautics and space 
+                research. nasa was established in 1958 by president dwight D. eisenhower
+            </p>
+            <p>nasa conducts a wide range of activities, including launching satellites and probes to study 
+                the earth, the solar system., and the universe and conducting research in field such as earth science
+            </p>
+            <p>since then, nasa has played a leading role in many of the most important achivement in spaceexploration, including the apollo program
+                that landed the first human on the moon in 1969
+            </p>
+        </div>
+    </div>
+    <script>
+        Sharect.config({
+    selectors: 'p', // You can change this to any element you want
+    appendCustomShareButtons: function(selectionText, shareUrl) {
+      return `
+        <div style="display: flex; gap: 10px;">
+          <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(selectionText)}&url=${encodeURIComponent(shareUrl)}" 
+             target="_blank" 
+             style="color: #1DA1F2; text-decoration: none;">
+            🐦 Twitter
+          </a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" 
+             target="_blank" 
+             style="color: #4267B2; text-decoration: none;">
+            📘 Facebook
+          </a>
+        </div>
+      `;
+    }
+  }).init();
+    </script>
+</body>
+</html>
